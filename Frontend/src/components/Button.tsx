@@ -8,7 +8,7 @@ type ButtonProps = {
 } & ButtonHTMLAttributes<HTMLButtonElement>
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: 'bg-brand-primary text-white hover:bg-emerald-700 shadow-smooth hover:shadow-none',
+  primary: 'bg-brand-primary text-black hover:bg-emerald-700 shadow-smooth hover:shadow-none',
   secondary: 'bg-white text-brand-primary border border-brand-primary hover:bg-brand-light',
   ghost: 'bg-transparent text-brand-primary hover:bg-white/60',
 }
