@@ -1,9 +1,18 @@
-const mongoose = require('mongoose');
+const db = require('../config/db');
 
-const ContactSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  email: { type: String, required: true },
-  message: { type: String, required: true }
-}, { timestamps: true });
+const Contact = {
+  create: async ({ name, email, message }) => {
+    const res = await db.query(
+      `INSERT INTO contacts (name, email, message) VALUES ($1,$2,$3) RETURNING *`,
+      [name, email, message]
+    );
+    return res.rows[0];
+  },
 
-module.exports = mongoose.model('Contact', ContactSchema);
+  getAll: async () => {
+    const res = await db.query('SELECT id, name, email, message, created_at FROM contacts ORDER BY id');
+    return res.rows;
+  }
+};
+
+module.exports = Contact;

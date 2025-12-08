@@ -5,4 +5,7 @@ const contactController = require('../controllers/contactController');
 // POST /api/contact
 router.post('/', contactController.createContact);
 
+// GET /api/contact
+router.get('/', contactController.getAllContacts);
+
 module.exports = router;

@@ -15,8 +15,9 @@ router.post(
   [
     body('name').notEmpty().withMessage('Name is required'),
     body('description').notEmpty().withMessage('Description is required'),
-    body('price').isFloat({ min: 0 }).withMessage('Price must be a positive number'),
-    body('image').notEmpty().withMessage('Image URL is required'),
+    body('price_full').optional().isInt({ min: 0 }).withMessage('price_full must be a non-negative integer'),
+    body('price_mix').optional().isInt({ min: 0 }).withMessage('price_mix must be a non-negative integer'),
+    body('image_url').notEmpty().withMessage('Image URL is required'),
     body('category').notEmpty().withMessage('Category is required')
   ],
   productController.createProduct

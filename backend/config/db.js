@@ -1,18 +1,29 @@
-const mongoose = require('mongoose');
+const { Pool } = require('pg');
+const dotenv = require('dotenv');
 
-const connectDB = async () => {
-  try {
-    const uri = process.env.MONGO_URI;
-    if (!uri) throw new Error('MONGO_URI not set in env');
-    await mongoose.connect(uri, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
-    console.log('MongoDB connected');
-  } catch (err) {
-    console.error('MongoDB connection error:', err.message);
-    process.exit(1);
-  }
+dotenv.config();
+
+const connectionString = process.env.DATABASE_URL || process.env.SUPABASE_DB_URL;
+
+if (!connectionString) {
+  console.error('DATABASE_URL or SUPABASE_DB_URL not set in env');
+  // Do not exit here to allow scripts that don't require DB to run; callers should handle failures.
+}
+
+const pool = new Pool({
+  connectionString,
+  ssl: connectionString ? { rejectUnauthorized: false } : false
+});
+
+pool.on('connect', () => {
+  console.log('Postgres connected');
+});
+
+pool.on('error', (err) => {
+  console.error('Unexpected Postgres error', err);
+});
+
+module.exports = {
+  query: (text, params) => pool.query(text, params),
+  pool,
 };
-
-module.exports = connectDB;
