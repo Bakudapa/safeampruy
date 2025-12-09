@@ -40,7 +40,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
             {product.category}
           </span>
           <Link
-            to="/order"
+            to="/order" 
             className="text-sm font-semibold text-brand-primary underline-offset-4 hover:underline"
             state={{ productId: product.id }}
           >

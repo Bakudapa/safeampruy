@@ -22,9 +22,11 @@ const Navbar = () => {
     <header className="fixed inset-x-0 top-0 z-50 bg-white/70 backdrop-blur-lg border-b border-white/60">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-8">
         <Link to="/" className="flex items-center gap-2 text-lg font-semibold text-brand-primary">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-secondary/20 text-brand-primary font-bold">
-            S
-          </span>
+          <img
+            src="/logo.jpg"
+            alt="Safea Cold-Pressed Juice"
+            className="h-10 w-10 rounded-2xl object-cover"
+          />
           Safea Cold-Pressed Juice
         </Link>
 
