@@ -2,26 +2,37 @@ export type Product = {
   id: string
   name: string
   description: string
-  price: number
+  price_full: number
+  price_mix: number
   category: string
-  image: string
+  image_url: string
+  ingredients?: string[]
+  benefits?: string
+  is_available: boolean
+  created_at?: string
+  updated_at?: string
   tags?: string[]
-  nutrients?: string[]
   isBestSeller?: boolean
 }
 
 export type ContactPayload = {
   name: string
   email: string
-  phone: string
   message: string
 }
 
 export type OrderPayload = {
-  name: string
-  phone: string
-  productId: string
+  customer_name: string
+  customer_email: string
+  customer_phone: string
+  total_price: number
+  items: OrderItem[]
+}
+
+export type OrderItem = {
+  product_id: string
   quantity: number
-  notes?: string
+  size: 'full' | 'mix'
+  price: number
 }
 

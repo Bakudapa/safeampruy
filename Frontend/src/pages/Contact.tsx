@@ -7,7 +7,6 @@ const Contact = () => {
   const [form, setForm] = useState({
     name: '',
     email: '',
-    phone: '',
     message: '',
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -17,7 +16,7 @@ const Contact = () => {
     setIsSubmitting(true)
     await submitContact(form)
     setIsSubmitting(false)
-    setForm({ name: '', email: '', phone: '', message: '' })
+    setForm({ name: '', email: '', message: '' })
     alert('Pesan kamu berhasil dikirim! Tim Safea akan menghubungi dalam 1x24 jam.')
   }
 
@@ -70,16 +69,6 @@ const Contact = () => {
                 className="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-secondary/50"
                 value={form.email}
                 onChange={(event) => setForm((prev) => ({ ...prev, email: event.target.value }))}
-              />
-            </div>
-            <div>
-              <label className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">No. HP / WA</label>
-              <input
-                required
-                type="tel"
-                className="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-secondary/50"
-                value={form.phone}
-                onChange={(event) => setForm((prev) => ({ ...prev, phone: event.target.value }))}
               />
             </div>
             <div className="sm:col-span-2">

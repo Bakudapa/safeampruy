@@ -5,26 +5,48 @@ import { getProducts } from '../services/api'
 import type { Product } from '../types'
 
 const Menu = () => {
-  const [products, setProducts] = useState<Product[]>([])
+  const [allProducts, setAllProducts] = useState<Product[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState('')
   const [category, setCategory] = useState('All')
 
   useEffect(() => {
-    const timeout = setTimeout(async () => {
+    const fetchProducts = async () => {
       setIsLoading(true)
-      const data = await getProducts({ search: searchTerm, category })
-      setProducts(data)
+      const data = await getProducts()
+      setAllProducts(data)
       setIsLoading(false)
-    }, 300)
-
-    return () => clearTimeout(timeout)
-  }, [searchTerm, category])
+    }
+    fetchProducts()
+  }, [])
 
   const categories = useMemo(() => {
-    const uniqueCategories = new Set(products.map((product) => product.category))
+    const uniqueCategories = new Set(allProducts.map((product) => product.category))
     return ['All', ...Array.from(uniqueCategories)]
-  }, [products])
+  }, [allProducts])
+
+  const filteredProducts = useMemo(() => {
+    let filtered = [...allProducts]
+
+    // Filter by category
+    if (category !== 'All') {
+      filtered = filtered.filter((product) => product.category === category)
+    }
+
+    // Filter by search term
+    if (searchTerm.trim()) {
+      const keyword = searchTerm.toLowerCase()
+      filtered = filtered.filter(
+        (product) =>
+          product.name.toLowerCase().includes(keyword) ||
+          product.description.toLowerCase().includes(keyword) ||
+          product.category.toLowerCase().includes(keyword) ||
+          product.ingredients?.some((ing) => ing.toLowerCase().includes(keyword))
+      )
+    }
+
+    return filtered
+  }, [allProducts, category, searchTerm])
 
   return (
     <SectionWrapper
@@ -62,9 +84,9 @@ const Menu = () => {
         <div className="mt-8">
           {isLoading ? (
             <p className="text-center text-slate-500">Mengambil data produk...</p>
-          ) : products.length ? (
+          ) : filteredProducts.length ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {products.map((product) => (
+              {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>

@@ -2,7 +2,7 @@ import axios from 'axios'
 import type { ContactPayload, OrderPayload, Product } from '../types'
 import { mockProducts } from '../data/mockData'
 
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'https://api.safea-juice.com'
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api'
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -50,8 +50,8 @@ const sanitizeParams = (params?: ProductQuery) => {
 
 export const getProducts = async (params?: ProductQuery) => {
   try {
-    const { data } = await api.get<Product[]>('/products', { params: sanitizeParams(params) })
-    return data
+    const { data } = await api.get<{ success: boolean; data: Product[] }>('/products', { params: sanitizeParams(params) })
+    return data.data
   } catch (error) {
     console.warn('Fallback to mock products:', error)
     return filterLocalProducts(mockProducts, params)
@@ -60,9 +60,9 @@ export const getProducts = async (params?: ProductQuery) => {
 
 export const getBestSellers = async () => {
   try {
-    const { data } = await api.get<Product[]>('/products/best-seller')
-    if (data.length) {
-      return data
+    const { data } = await api.get<{ success: boolean; data: Product[] }>('/products')
+    if (data.data.length) {
+      return data.data.slice(0, 3)
     }
   } catch (error) {
     console.warn('Best seller endpoint unavailable, falling back to /products', error)
@@ -70,7 +70,7 @@ export const getBestSellers = async () => {
 
   const products = await getProducts()
   const bestSellers = products.filter((product) => product.isBestSeller)
-  return bestSellers.length ? bestSellers : mockProducts.filter((product) => product.isBestSeller)
+  return bestSellers.length ? bestSellers : mockProducts.slice(0, 3)
 }
 
 export const submitContact = async (payload: ContactPayload) => {

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useCart } from '../context/CartContext'
 import Button from './Button'
 
 const navLinks = [
@@ -15,6 +16,7 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
+  const { itemCount } = useCart()
 
   const toggleMenu = () => setIsOpen((prev) => !prev)
 
@@ -44,7 +46,20 @@ const Navbar = () => {
           ))}
         </nav>
 
-        <div className="hidden lg:flex">
+        <div className="hidden lg:flex items-center gap-4">
+          {itemCount > 0 && (
+            <div className="relative">
+              <button
+                onClick={() => navigate('/order')}
+                className="flex items-center gap-2 text-sm font-medium text-brand-primary hover:text-brand-primary/80 transition-colors"
+              >
+                🛒 Cart
+                <span className="inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full">
+                  {itemCount}
+                </span>
+              </button>
+            </div>
+          )}
           <Button className="min-w-[150px]" onClick={() => navigate('/order')}>
             Order Sekarang
           </Button>
