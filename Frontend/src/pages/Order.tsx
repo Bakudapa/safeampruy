@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import SectionWrapper from '../components/SectionWrapper'
@@ -9,11 +8,6 @@ const Order = () => {
   const navigate = useNavigate()
   const { items, total, clearCart, removeItem, updateQuantity } = useCart()
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    phone: '',
-  })
 
   if (items.length === 0) {
     return (
@@ -35,15 +29,15 @@ const Order = () => {
     )
   }
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = async () => {
     setIsSubmitting(true)
 
     try {
+      // Persist order to backend (best effort)
       await submitOrder({
-        customer_name: form.name,
-        customer_email: form.email,
-        customer_phone: form.phone,
+        customer_name: '',
+        customer_email: '',
+        customer_phone: '',
         total_price: total,
         items: items.map((item) => ({
           product_id: item.product_id,
@@ -52,14 +46,39 @@ const Order = () => {
           price: item.price,
         })),
       })
-
-      alert('Order berhasil! Kami akan konfirmasi melalui WhatsApp.')
-      clearCart()
-      setForm({ name: '', email: '', phone: '' })
-      navigate('/')
     } catch (error) {
-      alert('Terjadi kesalahan. Silakan coba lagi.')
+      // Continue to WhatsApp even if backend fails
+      console.error('submitOrder failed, proceeding to WhatsApp:', error)
     } finally {
+      const shipping = 15000
+      const grandTotal = total + shipping
+      const lines = items.map((item, index) => {
+        const itemTotal = item.price * item.quantity
+        const sizeLabel = item.size === 'full' ? 'Full' : 'Mix'
+        return `${index + 1}) ${item.name} - ${sizeLabel} x ${item.quantity} = Rp ${itemTotal.toLocaleString('id-ID')}`
+      })
+
+      const message = [
+        'Halo Safe Ampruy 👋',
+        `Saya ingin memesan:`,
+        ...lines,
+        '',
+        `Subtotal: Rp ${total.toLocaleString('id-ID')}`,
+        `Shipping: Rp ${shipping.toLocaleString('id-ID')}`,
+        `Total: Rp ${grandTotal.toLocaleString('id-ID')}`,
+        '',
+        'Mohon konfirmasi ketersediaan dan estimasi pengiriman. Terima kasih!',
+      ].join('\n')
+
+      // Clear cart before redirecting
+      clearCart()
+
+      const whatsappNumber = '6281214869650' // 62 812-1486-9650 in international format
+      const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+
+      // Redirect to WhatsApp with the order details
+      window.location.href = waUrl
+
       setIsSubmitting(false)
     }
   }
@@ -68,7 +87,7 @@ const Order = () => {
     <SectionWrapper
       eyebrow="Checkout"
       title="Complete Your Order"
-      description="Review your cart and fill in your details to complete the order."
+      description="Review your cart and complete the order via WhatsApp."
     >
       <div className="grid gap-8 lg:grid-cols-3">
         {/* Cart Items - 2 columns */}
@@ -144,47 +163,18 @@ const Order = () => {
             </div>
           </div>
 
-          {/* Customer Form */}
-          <form onSubmit={handleSubmit} className="rounded-3xl border border-white/70 bg-white/80 p-6 shadow-sm">
-            <h3 className="text-lg font-semibold text-brand-primary mb-4">Your Details</h3>
-            <div className="space-y-4">
-              <div>
-                <label className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Name</label>
-                <input
-                  required
-                  value={form.name}
-                  onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))}
-                  className="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-secondary/50"
-                />
-              </div>
-              <div>
-                <label className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Email</label>
-                <input
-                  required
-                  type="email"
-                  value={form.email}
-                  onChange={(event) => setForm((prev) => ({ ...prev, email: event.target.value }))}
-                  className="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-secondary/50"
-                />
-              </div>
-              <div>
-                <label className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Phone / WhatsApp</label>
-                <input
-                  required
-                  value={form.phone}
-                  onChange={(event) => setForm((prev) => ({ ...prev, phone: event.target.value }))}
-                  className="mt-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-secondary/50"
-                />
-              </div>
-            </div>
+          {/* Checkout Button Only (no customer details) */}
+          <div className="rounded-3xl border border-white/70 bg-white/80 p-6 shadow-sm">
+            <h3 className="text-lg font-semibold text-brand-primary mb-2">Place Order</h3>
+            <p className="text-sm text-slate-600 mb-4">Kami akan mengarahkan Anda ke WhatsApp untuk konfirmasi.</p>
             <button
-              type="submit"
+              onClick={handleSubmit}
               disabled={isSubmitting}
-              className="mt-6 w-full inline-flex items-center justify-center rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-70"
+              className="mt-2 w-full inline-flex items-center justify-center rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-70"
             >
-              {isSubmitting ? 'Processing...' : 'Place Order'}
+              {isSubmitting ? 'Processing...' : 'Order via WhatsApp'}
             </button>
-          </form>
+          </div>
         </div>
       </div>
     </SectionWrapper>

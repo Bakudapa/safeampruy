@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback } from 'react'
+import { createContext, useContext, useState, useCallback, useEffect } from 'react'
 import type { ReactNode } from 'react'
 
 export interface CartItem {
@@ -24,7 +24,27 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined)
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
-  const [items, setItems] = useState<CartItem[]>([])
+  const STORAGE_KEY = 'safeampruy_cart'
+
+  const [items, setItems] = useState<CartItem[]>(() => {
+    if (typeof window === 'undefined') return []
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY)
+      return saved ? (JSON.parse(saved) as CartItem[]) : []
+    } catch (error) {
+      console.warn('Failed to read cart from storage:', error)
+      return []
+    }
+  })
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
+    } catch (error) {
+      console.warn('Failed to save cart to storage:', error)
+    }
+  }, [items, STORAGE_KEY])
 
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
   const itemCount = items.reduce((count, item) => count + item.quantity, 0)

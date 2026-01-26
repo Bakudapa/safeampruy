@@ -15,9 +15,9 @@ const Footer = () => {
         <div>
           <p className="font-semibold text-brand-primary">Hubungi Kami</p>
           <ul className="mt-3 space-y-2">
-            <li>Jl. Senopati 88, Jakarta Selatan</li>
+            <li>Jl. Raya Bojongsoang No.196b, Lengkong, Kec. Bojongsoang, Kabupaten Bandung, Jawa Barat 40287</li>
             <li>Senin - Sabtu · 07:00 - 20:00</li>
-            <li>WA: +62 811-2233-8899</li>
+            <li>WA: +62 812-1486-9650</li>
             <li>@safeajuice</li>
           </ul>
         </div>

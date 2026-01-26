@@ -32,7 +32,8 @@ const Contact = () => {
           <div className="mt-4 space-y-4 text-slate-600">
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Alamat</p>
-              <p className="text-base font-medium text-brand-primary">Jl. Senopati 88, Jakarta Selatan</p>
+                Jl. Raya Bojongsoang No.196b, Lengkong, Kec. Bojongsoang, Kabupaten Bandung, Jawa Barat 40287
+              <p className="text-base font-medium text-brand-primary"></p>
             </div>
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Jam Operasional</p>
@@ -41,9 +42,8 @@ const Contact = () => {
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Kontak</p>
               <ul className="space-y-1">
-                <li>WA: +62 811-2233-8899</li>
-                <li>Instagram: @safeajuice</li>
-                <li>Email: hello@safea.id</li>
+                <li>WA: +62 812-1486-9650</li>
+                <li>@safeajuice</li>
               </ul>
             </div>
           </div>

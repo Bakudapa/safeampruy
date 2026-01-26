@@ -23,7 +23,12 @@ const Navbar = () => {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-white/70 backdrop-blur-lg border-b border-white/60">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-8">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-6 lg:px-8">
+        {/* Dev badge at top-left, within padding so it's not clipped */}
+        <span className="absolute top-1 left-6 text-[10px] px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700 border border-yellow-200 shadow-sm">
+          Dalam Tahap Pengembangan
+        </span>
+
         <Link to="/" className="flex items-center gap-2 text-lg font-semibold text-brand-primary">
           <img
             src="/logo.jpg"
@@ -119,4 +124,3 @@ const Navbar = () => {
 }
 
 export default Navbar
-
