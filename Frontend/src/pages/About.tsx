@@ -36,25 +36,26 @@ const About = () => {
         </div>
       </SectionWrapper>
 
-      <SectionWrapper
-        background="alt"
-        eyebrow="Values"
-        title="Nilai yang kami pegang"
-        description="Setiap botol Safea dibuat dengan standar food safety setara dapur restoran."
-      >
-        <div className="grid gap-6 md:grid-cols-3">
-          {[
-            { title: 'Transparency', desc: 'Bahan ditulis jelas. Tidak ada gula tambahan, tidak ada konsentrat.' },
-            { title: 'Freshness', desc: 'Diproses maksimal 6 jam sebelum dikirim, disimpan pada suhu 4°C.' },
-            { title: 'Sustainability', desc: 'Botol kaca reusable dan kemasan daur ulang untuk pengiriman.' },
-          ].map((item) => (
-            <div key={item.title} className="rounded-3xl border border-white/70 bg-white p-6">
-              <p className="text-sm uppercase tracking-[0.2em] text-brand-primary/60">{item.title}</p>
-              <p className="mt-3 text-base text-slate-600">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </SectionWrapper>
+      <div className="relative bg-gradient-to-b from-blue-50 via-cyan-50 to-slate-100">
+        <SectionWrapper
+          eyebrow="Values"
+          title="Nilai yang kami pegang"
+          description="Setiap botol Safea dibuat dengan standar food safety setara dapur restoran."
+        >
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              { title: 'Transparency', desc: 'Bahan ditulis jelas. Tidak ada gula tambahan, tidak ada konsentrat.' },
+              { title: 'Freshness', desc: 'Diproses maksimal 6 jam sebelum dikirim, disimpan pada suhu 4°C.' },
+              { title: 'Sustainability', desc: 'Botol kaca reusable dan kemasan daur ulang untuk pengiriman.' },
+            ].map((item) => (
+              <div key={item.title} className="rounded-3xl border border-white/70 bg-white/90 backdrop-blur-sm p-6 shadow-sm hover:shadow-md transition-shadow">
+                <p className="text-sm uppercase tracking-[0.2em] text-brand-primary/60">{item.title}</p>
+                <p className="mt-3 text-base text-slate-600">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </SectionWrapper>
+      </div>
     </>
   )
 }

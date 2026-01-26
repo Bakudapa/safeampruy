@@ -25,7 +25,7 @@ const Footer = () => {
         <div>
           <p className="font-semibold text-brand-primary">Navigasi</p>
           <div className="mt-3 grid grid-cols-2 gap-2">
-            {['Home', 'Menu', 'About', 'Contact', 'Order'].map((item) => (
+            {['Home', 'Menu', 'Blog','About', 'Contact', 'Order'].map((item) => (
               <Link key={item} to={`/${item === 'Home' ? '' : item.toLowerCase()}`} className="hover:text-brand-primary">
                 {item}
               </Link>
