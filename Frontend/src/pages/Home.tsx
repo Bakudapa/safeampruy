@@ -134,10 +134,10 @@ const Home = () => {
             Delivery harian untuk area Jakarta & BSD. Custom plan tersedia untuk corporate pantry.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button onClick={() => navigate('/order')} className="bg-white text-black">
+            <Button onClick={() => navigate('/order')} className="bg-brand-secondary">
               Order Sekarang
             </Button>
-            <Link to="/contact" className="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold">
+            <Link to="/contact" className="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold hover:bg-white/20">
               Hubungi Kami
             </Link>
           </div>

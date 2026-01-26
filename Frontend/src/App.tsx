@@ -7,6 +7,8 @@ import Menu from './pages/Menu'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Order from './pages/Order'
+import Blog from './pages/Blog'
+import BlogDetail from './pages/BlogDetail'
 
 const App = () => {
   return (
@@ -20,6 +22,8 @@ const App = () => {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/order" element={<Order />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:id" element={<BlogDetail />} />
         </Routes>
       </main>
       <Footer />

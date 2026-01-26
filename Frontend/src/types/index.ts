@@ -36,3 +36,16 @@ export type OrderItem = {
   price: number
 }
 
+export type BlogArticle = {
+  id: string
+  title: string
+  excerpt: string
+  content: string
+  author: string
+  category: string
+  image_url: string
+  published_date: string
+  read_time: number
+  tags?: string[]
+}
+

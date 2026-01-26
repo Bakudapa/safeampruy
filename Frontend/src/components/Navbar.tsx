@@ -7,6 +7,7 @@ import Button from './Button'
 const navLinks = [
   { path: '/', label: 'Home' },
   { path: '/menu', label: 'Menu' },
+  { path: '/blog', label: 'Blog' },
   { path: '/about', label: 'About' },
   { path: '/contact', label: 'Contact' },
   { path: '/order', label: 'Order' },
